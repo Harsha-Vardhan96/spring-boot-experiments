@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>
+      Captcha Generation Example
+    </title>
+    <script>
+      function refresh(){
+        var imgc = document.getElementById("captchaImage");
+        imgc.src = "/captcha?rand=" + new Date().getTime();
+      }
+    </script>
+  </head>
+  <body>
+    <form action="/submit" method="post">
+      <img id= "captchaImage" src="/captcha" style="cursor:pointer" alt="CAPTCHA" onclick="refresh()"/>
+      <br>
+      <input type="text" name="captchaInput" placeholder="Enter the Captcha"/>
+      <br>
+      <button type="submit">Submit</button>
+    </form>
+  </body>
+</html>
